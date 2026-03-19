@@ -1,0 +1,31 @@
+base:
+  model_class: smollm2
+  checkpoint: models/pth/smollm2.pth
+  params: examples/models/smollm2/135M_config.json
+  metadata: '{"get_bos_id":128000, "get_eos_ids":[128009, 128001]}'
+
+model:
+  # Causes "AssertionError: graph_output_allocated not set" in exir/memory_planning.py
+  # use_kv_cache: True
+  # Causes "RecursionError: maximum recursion depth exceeded"
+  # use_sdpa_with_kv_cache: True
+  dtype_override: fp32
+
+quantization:
+  qmode: 8da4w
+  group_size: 64
+#   embedding_quantize: 4,32
+
+  # Fails running due to missing shader?
+  # pt2e_quantize: "vulkan_8w"
+
+
+export:
+  max_seq_length: 2048
+  max_context_length: 2048
+  output_name: "smollm2_vulkan"
+
+backend:
+  vulkan:
+    enabled: True
+    force_fp16: False

@@ -1,0 +1,5 @@
+base:
+  model_class: qwen3_5_2b
+  checkpoint: /home/bmonkey/.cache/huggingface/hub/models--Qwen--Qwen3.5-2B/snapshots/15852e8c16360a2fea060d615a32b45270f8a8fc/model.safetensors-00001-of-00001.safetensors
+  params: /home/bmonkey/.cache/huggingface/hub/models--meta-llama--Llama-3.2-1B/snapshots/4e20de362430cd3b72f300e6b0f18e50e7166e08/original/params.json
+  metadata: '{"get_bos_id":128000, "get_eos_ids":[128009, 128001]}'
