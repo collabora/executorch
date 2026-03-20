@@ -81,6 +81,7 @@ find_package(gflags REQUIRED)
 # compilation, but CMAKE_FIND_ROOT_PATH appears to be necessary for
 # cross-compiling (e.g., to Android) to work as well.
 list(APPEND CMAKE_FIND_ROOT_PATH ${CMAKE_CURRENT_BINARY_DIR}/../../..)
+find_package(Boost 1.89 COMPONENTS stacktrace_basic stacktrace_addr2line)
 find_package(executorch CONFIG REQUIRED FIND_ROOT_PATH_BOTH)
 executorch_target_link_options_shared_lib(executorch)
 
